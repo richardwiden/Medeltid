@@ -666,6 +666,7 @@ const MASCOT_INTRO = [
 
 // ===== GAME STATE =====
 const SAVE_KEY = 'medeltidsaventyret_v2';
+const LAST_PLAYER_KEY = 'medeltidsaventyret_last';
 let state = {};
 let quiz = {};
 
@@ -679,13 +680,35 @@ function defaultState() {
   };
 }
 
-function saveGame() {
-  localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+function normalizeName(name) {
+  return name.trim().toLowerCase().replace(/[^a-z0-9åäö]/g, '_').slice(0, 40);
 }
 
-function loadGame() {
-  const s = localStorage.getItem(SAVE_KEY);
-  return s ? JSON.parse(s) : null;
+function playerSaveKey(name) {
+  return SAVE_KEY + '_' + normalizeName(name);
+}
+
+function saveGame() {
+  const key = playerSaveKey(state.playerName);
+  localStorage.setItem(key, JSON.stringify(state));
+  localStorage.setItem(LAST_PLAYER_KEY, state.playerName);
+}
+
+function loadGame(name) {
+  const key = playerSaveKey(name);
+  const s = localStorage.getItem(key);
+  if (s) return JSON.parse(s);
+  // Migrate legacy single-save if it matches this player name
+  const legacy = localStorage.getItem(SAVE_KEY);
+  if (legacy) {
+    const parsed = JSON.parse(legacy);
+    if (parsed && parsed.playerName && normalizeName(parsed.playerName) === normalizeName(name)) {
+      localStorage.setItem(key, legacy);
+      localStorage.removeItem(SAVE_KEY);
+      return parsed;
+    }
+  }
+  return null;
 }
 
 function getLevel(xp) {
@@ -732,24 +755,40 @@ function showScreen(id) {
 
 // ===== START SCREEN =====
 window.addEventListener('load', () => {
-  const saved = loadGame();
-  if (saved && saved.playerName) {
-    document.getElementById('name-input').value = saved.playerName;
-    const lv = getLevel(saved.xp);
-    document.getElementById('returning-info').classList.remove('hidden');
-    document.getElementById('returning-info').innerHTML =
-      `Välkommen tillbaka, ${saved.playerName}! Du är ${lv.icon} ${lv.name} med ${saved.xp} XP.`;
+  const lastName = localStorage.getItem(LAST_PLAYER_KEY);
+  if (lastName) {
+    document.getElementById('name-input').value = lastName;
+    const saved = loadGame(lastName);
+    if (saved && saved.playerName) {
+      const lv = getLevel(saved.xp);
+      document.getElementById('returning-info').classList.remove('hidden');
+      document.getElementById('returning-info').innerHTML =
+        `Välkommen tillbaka, ${saved.playerName}! Du är ${lv.icon} ${lv.name} med ${saved.xp} XP.`;
+    }
   }
   document.getElementById('name-input').addEventListener('keydown', e => {
     if (e.key === 'Enter') startGame();
+  });
+  document.getElementById('name-input').addEventListener('input', () => {
+    const name = document.getElementById('name-input').value.trim();
+    const ri = document.getElementById('returning-info');
+    if (!name) { ri.classList.add('hidden'); return; }
+    const saved = loadGame(name);
+    if (saved && saved.playerName) {
+      const lv = getLevel(saved.xp);
+      ri.classList.remove('hidden');
+      ri.innerHTML = `Välkommen tillbaka, ${saved.playerName}! Du är ${lv.icon} ${lv.name} med ${saved.xp} XP.`;
+    } else {
+      ri.classList.add('hidden');
+    }
   });
 });
 
 function startGame() {
   const name = document.getElementById('name-input').value.trim();
   if (!name) { document.getElementById('name-input').style.borderColor='#c00'; return; }
-  const saved = loadGame();
-  if (saved && saved.playerName === name) {
+  const saved = loadGame(name);
+  if (saved && normalizeName(saved.playerName) === normalizeName(name)) {
     state = saved;
   } else {
     state = defaultState();
@@ -762,7 +801,8 @@ function startGame() {
 
 function resetGame() {
   if (!confirm('Är du säker? All din progress raderas!')) return;
-  localStorage.removeItem(SAVE_KEY);
+  if (state.playerName) localStorage.removeItem(playerSaveKey(state.playerName));
+  localStorage.removeItem(LAST_PLAYER_KEY);
   state = defaultState();
   showScreen('screen-start');
 }
