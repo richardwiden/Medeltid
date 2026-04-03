@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medeltidsäventyret 🏰</title>
+<style>
+:root {
+  --gold: #d4af37;
+  --gold-light: #ffd700;
+  --parchment: #f4e6c8;
+  --parchment-dark: #e0c98a;
+  --bg-dark: #0d0a1a;
+  --bg-mid: #1a1035;
+  --red: #8b1a1a;
+  --green: #1a6b1a;
+  --blue: #1a3a6b;
+  --text-dark: #2c1a0e;
+  --shadow: rgba(0,0,0,0.6);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: radial-gradient(ellipse at 50% 30%, #1a1035 0%, #0d0a1a 100%);
+  min-height: 100vh;
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+/* Stars background */
+body::before {
+  content: '★ · ✦ · ★ · · ✦ · ★ · ✦ ★ · · ✦ · ★ ✦ · ★ ✦ · · ★ · ✦ ★ · ✦ · ★ · ✦';
+  position: fixed; top: 0; left: 0; right: 0; height: 200px;
+  color: rgba(255,215,0,0.25); font-size: 18px; letter-spacing: 12px;
+  word-spacing: 30px; line-height: 40px; padding: 10px;
+  pointer-events: none; z-index: 0; overflow: hidden;
+}
+.hidden { display: none !important; }
+
+/* ---- SCREENS ---- */
+.screen {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 20px; position: relative; z-index: 1;
+}
+
+/* ---- START SCREEN ---- */
+#screen-start { justify-content: center; gap: 24px; }
+.castle-art {
+  font-size: 80px; text-align: center; line-height: 1;
+  text-shadow: 0 0 40px rgba(212,175,55,0.8);
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+.game-title {
+  text-align: center;
+  font-size: clamp(28px,6vw,52px);
+  color: var(--gold-light);
+  text-shadow: 2px 2px 8px #000, 0 0 30px rgba(212,175,55,0.6);
+  letter-spacing: 2px;
+}
+.game-subtitle {
+  color: #c8b87a; font-size: 16px; text-align: center;
+  text-shadow: 1px 1px 3px #000;
+}
+.start-card {
+  background: linear-gradient(135deg, var(--parchment) 0%, var(--parchment-dark) 100%);
+  border: 3px solid var(--gold);
+  border-radius: 16px;
+  padding: 28px 32px;
+  max-width: 420px; width: 100%;
+  box-shadow: 0 8px 32px var(--shadow), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.start-card h2 { font-size: 20px; margin-bottom: 14px; color: #5a3010; }
+.start-card input {
+  width: 100%; padding: 12px 16px; font-size: 18px;
+  border: 2px solid var(--gold); border-radius: 10px;
+  background: #fff9ee; color: var(--text-dark);
+  font-family: Georgia, serif; margin-bottom: 16px;
+}
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 28px; font-size: 18px; font-family: Georgia, serif;
+  border: none; border-radius: 12px; cursor: pointer;
+  font-weight: bold; transition: all 0.15s; user-select: none;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+}
+.btn-primary {
+  background: linear-gradient(135deg, #b8860b, var(--gold-light));
+  color: #2c1a0e; width: 100%;
+  box-shadow: 0 4px 12px rgba(212,175,55,0.4);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212,175,55,0.6); }
+.btn-primary:active { transform: translateY(0); }
+.btn-secondary {
+  background: linear-gradient(135deg, #3a2070, #5a3090);
+  color: #f4e6c8; font-size: 15px; padding: 10px 20px;
+}
+.btn-secondary:hover { background: linear-gradient(135deg, #5a3090, #7a50b0); }
+.returning-info {
+  background: rgba(212,175,55,0.15); border: 1px solid rgba(212,175,55,0.4);
+  border-radius: 8px; padding: 10px 14px; margin-top: 8px;
+  font-size: 14px; color: #7a5c2a; text-align: center;
+}
+
+/* ---- MAP SCREEN ---- */
+#screen-map { gap: 16px; }
+.map-header {
+  text-align: center; width: 100%; max-width: 700px;
+}
+.map-title { font-size: clamp(22px,5vw,40px); color: var(--gold-light); text-shadow: 2px 2px 6px #000; }
+.player-hud {
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+  margin-top: 8px;
+}
+.hud-badge {
+  background: rgba(212,175,55,0.2); border: 1px solid rgba(212,175,55,0.5);
+  border-radius: 20px; padding: 6px 14px; color: #ffd700; font-size: 14px;
+}
+.chapters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px; width: 100%; max-width: 900px;
+}
+.chapter-card {
+  background: linear-gradient(135deg, var(--parchment) 0%, var(--parchment-dark) 100%);
+  border: 2px solid var(--gold); border-radius: 14px;
+  padding: 18px 14px; cursor: pointer; position: relative; overflow: hidden;
+  transition: all 0.2s;
+  box-shadow: 0 4px 14px var(--shadow);
+}
+.chapter-card:hover:not(.locked) { transform: translateY(-4px); box-shadow: 0 8px 24px var(--shadow); }
+.chapter-card.locked { opacity: 0.55; cursor: not-allowed; filter: grayscale(0.4); }
+.chapter-icon { font-size: 38px; display: block; margin-bottom: 8px; text-align: center; }
+.chapter-name { font-size: 15px; font-weight: bold; color: #3a2010; text-align: center; margin-bottom: 4px; }
+.chapter-desc { font-size: 12px; color: #6a4a2a; text-align: center; margin-bottom: 10px; }
+.chapter-stars { font-size: 20px; text-align: center; }
+.lock-overlay {
+  position: absolute; inset: 0; display: flex; align-items: center;
+  justify-content: center; font-size: 36px;
+  background: rgba(0,0,0,0.2); border-radius: 14px;
+}
+.map-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+/* ---- QUIZ SCREEN ---- */
+#screen-quiz { gap: 0; justify-content: flex-start; padding-top: 16px; }
+.quiz-top {
+  width: 100%; max-width: 700px;
+  background: linear-gradient(135deg, #1a1035, #2a1850);
+  border: 2px solid var(--gold); border-radius: 14px;
+  padding: 12px 18px; margin-bottom: 14px;
+  box-shadow: 0 4px 14px var(--shadow);
+}
+.quiz-top-row {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px;
+}
+.chapter-label { color: var(--gold-light); font-size: 15px; }
+.hearts { font-size: 22px; letter-spacing: 2px; }
+.xp-display { color: #ffd700; font-size: 14px; }
+.combo-display { color: #ff6b35; font-size: 16px; font-weight: bold; }
+.progress-bar-wrap {
+  margin-top: 10px;
+  background: rgba(255,255,255,0.1); border-radius: 10px; height: 10px; overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  border-radius: 10px; transition: width 0.4s;
+}
+.mascot-box {
+  width: 100%; max-width: 700px;
+  display: flex; align-items: center; gap: 14px;
+  background: rgba(212,175,55,0.12); border: 1px solid rgba(212,175,55,0.3);
+  border-radius: 12px; padding: 12px 16px; margin-bottom: 14px;
+}
+.mascot-icon { font-size: 40px; flex-shrink: 0; }
+.mascot-text { color: #f4e6c8; font-size: 14px; font-style: italic; line-height: 1.5; }
+.question-card {
+  width: 100%; max-width: 700px;
+  background: linear-gradient(135deg, var(--parchment) 0%, var(--parchment-dark) 100%);
+  border: 3px solid var(--gold); border-radius: 16px;
+  padding: 24px 22px; margin-bottom: 14px;
+  box-shadow: 0 6px 20px var(--shadow);
+}
+.question-num { font-size: 13px; color: #7a5a2a; margin-bottom: 10px; }
+.question-text { font-size: clamp(16px,3vw,20px); color: #2c1a0e; line-height: 1.5; font-weight: bold; }
+.answers-grid {
+  width: 100%; max-width: 700px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;
+}
+@media(max-width:500px){ .answers-grid { grid-template-columns: 1fr; } }
+.answer-btn {
+  padding: 14px 16px; font-size: 15px; font-family: Georgia, serif;
+  border: 2px solid var(--gold); border-radius: 12px; cursor: pointer;
+  background: linear-gradient(135deg, #fffaf0, var(--parchment));
+  color: #2c1a0e; text-align: left; line-height: 1.4;
+  transition: all 0.15s;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+.answer-btn:hover:not(:disabled) { background: linear-gradient(135deg, #fff8dc, #f0d890); transform: translateY(-2px); }
+.answer-btn.correct {
+  background: linear-gradient(135deg, #c8ffc8, #80e880) !important;
+  border-color: #2a8a2a !important; color: #1a4a1a !important;
+  transform: scale(1.03);
+}
+.answer-btn.wrong {
+  background: linear-gradient(135deg, #ffc8c8, #e88080) !important;
+  border-color: #8a2a2a !important; color: #4a1a1a !important;
+}
+.answer-btn:disabled { cursor: not-allowed; }
+.explanation-box {
+  width: 100%; max-width: 700px;
+  background: linear-gradient(135deg, #d4f0ff, #b8e0ff);
+  border: 2px solid #4a90d4; border-radius: 12px;
+  padding: 14px 18px; margin-bottom: 14px;
+  font-size: 14px; color: #1a3a5a; line-height: 1.6;
+}
+.explanation-box strong { display: block; margin-bottom: 6px; font-size: 16px; }
+.next-btn-wrap { width: 100%; max-width: 700px; }
+
+/* ---- RESULTS SCREEN ---- */
+#screen-results { justify-content: center; gap: 20px; }
+.results-card {
+  background: linear-gradient(135deg, var(--parchment) 0%, var(--parchment-dark) 100%);
+  border: 3px solid var(--gold); border-radius: 20px;
+  padding: 32px 28px; max-width: 480px; width: 100%;
+  text-align: center;
+  box-shadow: 0 8px 32px var(--shadow);
+}
+.results-icon { font-size: 64px; margin-bottom: 12px; display: block; }
+.results-title { font-size: 26px; color: #3a1a08; margin-bottom: 8px; }
+.results-stars { font-size: 48px; margin: 16px 0; letter-spacing: 8px; }
+.results-stats { 
+  display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+  margin: 14px 0; font-size: 15px; color: #5a3010;
+}
+.results-stat { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.results-stat-val { font-size: 26px; font-weight: bold; color: #3a1a08; }
+.achievements-earned {
+  margin-top: 14px; text-align: center;
+}
+.achievement-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(212,175,55,0.2); border: 1px solid var(--gold);
+  border-radius: 20px; padding: 6px 12px; margin: 4px; font-size: 14px;
+  color: #5a3010;
+}
+.results-btns { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; justify-content: center; }
+
+/* ---- VICTORY SCREEN ---- */
+#screen-victory { justify-content: center; gap: 20px; text-align: center; }
+.victory-title {
+  font-size: clamp(28px,6vw,52px); color: var(--gold-light);
+  text-shadow: 2px 2px 8px #000, 0 0 30px rgba(255,215,0,0.8);
+  animation: float 2s ease-in-out infinite;
+}
+.victory-card {
+  background: linear-gradient(135deg, var(--parchment), var(--parchment-dark));
+  border: 3px solid var(--gold); border-radius: 20px;
+  padding: 32px; max-width: 480px; width: 100%;
+  box-shadow: 0 8px 40px rgba(212,175,55,0.4);
+}
+.confetti { font-size: 36px; letter-spacing: 10px; animation: spin 2s linear infinite; }
+@keyframes spin { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
+
+/* ---- ACHIEVEMENTS SCREEN ---- */
+#screen-achievements { gap: 16px; }
+.achievements-title { font-size: 28px; color: var(--gold-light); text-shadow: 2px 2px 6px #000; }
+.achievements-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr));
+  gap: 10px; width: 100%; max-width: 800px;
+}
+.ach-card {
+  background: linear-gradient(135deg, var(--parchment), var(--parchment-dark));
+  border: 2px solid var(--gold); border-radius: 12px;
+  padding: 16px; text-align: center;
+}
+.ach-card.locked-ach { filter: grayscale(1); opacity: 0.5; }
+.ach-icon { font-size: 36px; display: block; margin-bottom: 8px; }
+.ach-name { font-size: 14px; font-weight: bold; color: #3a1a08; margin-bottom: 4px; }
+.ach-desc { font-size: 12px; color: #6a4a2a; }
+
+/* ---- ANIMATIONS ---- */
+@keyframes pop { 0%{transform:scale(1)} 50%{transform:scale(1.2)} 100%{transform:scale(1)} }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+.pop { animation: pop 0.3s ease; }
+.shake { animation: shake 0.3s ease; }
+.xp-float {
+  position: fixed; pointer-events: none; z-index: 999;
+  font-size: 22px; font-weight: bold; color: var(--gold-light);
+  text-shadow: 1px 1px 4px #000;
+  animation: xpFly 1.5s ease forwards;
+}
+@keyframes xpFly { 0%{opacity:1;transform:translateY(0)} 100%{opacity:0;transform:translateY(-80px)} }
+</style>
+</head>
+<body>
+
+<!-- START SCREEN -->
+<div id="screen-start" class="screen">
+  <div class="castle-art">🏰</div>
+  <div class="game-title">Medeltidsäventyret</div>
+  <div class="game-subtitle">Resa tillbaka i tid och lär dig om Sveriges medeltid!</div>
+  <div class="start-card">
+    <h2>🧙‍♂️ Tidsmästaren hälsar dig välkommen!</h2>
+    <input type="text" id="name-input" placeholder="Skriv ditt namn här..." maxlength="20" />
+    <button class="btn btn-primary" onclick="startGame()">⚔️ Börja äventyret!</button>
+    <div id="returning-info" class="returning-info hidden"></div>
+  </div>
+</div>
+
+<!-- MAP SCREEN -->
+<div id="screen-map" class="screen hidden">
+  <div class="map-header">
+    <div class="map-title">🗺️ Medeltidskartan</div>
+    <div class="player-hud">
+      <span class="hud-badge" id="hud-name">👤 Äventyrare</span>
+      <span class="hud-badge" id="hud-xp">🪙 0 XP</span>
+      <span class="hud-badge" id="hud-level">🌾 Lv.1 Bonde</span>
+    </div>
+  </div>
+  <div class="chapters-grid" id="chapters-grid"></div>
+  <div class="map-btns">
+    <button class="btn btn-secondary" onclick="showAchievements()">🏆 Mina Troféer</button>
+    <button class="btn btn-secondary" onclick="resetGame()" style="background:linear-gradient(135deg,#5a1a1a,#8b2a2a)">🔄 Börja om</button>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="screen-quiz" class="screen hidden">
+  <div class="quiz-top">
+    <div class="quiz-top-row">
+      <span class="chapter-label" id="quiz-chapter-label">📚 Kapitel 1</span>
+      <span class="hearts" id="quiz-hearts">❤️❤️❤️</span>
+      <span class="xp-display" id="quiz-xp">🪙 0 XP</span>
+      <span class="combo-display hidden" id="quiz-combo">🔥 x2</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="quiz-progress-bar" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="mascot-box">
+    <span class="mascot-icon">🧙‍♂️</span>
+    <span class="mascot-text" id="mascot-text">Välkommen, tappre äventyrare! Låt oss se vad du vet!</span>
+  </div>
+  <div class="question-card">
+    <div class="question-num" id="question-num">Fråga 1 av 6</div>
+    <div class="question-text" id="question-text">Laddar fråga...</div>
+  </div>
+  <div class="answers-grid" id="answers-grid"></div>
+  <div class="explanation-box hidden" id="explanation-box">
+    <strong id="explanation-title">Rätt svar!</strong>
+    <span id="explanation-text"></span>
+  </div>
+  <div class="next-btn-wrap">
+    <button class="btn btn-primary hidden" id="next-btn" onclick="nextQuestion()">Nästa fråga →</button>
+  </div>
+</div>
+
+<!-- RESULTS SCREEN -->
+<div id="screen-results" class="screen hidden">
+  <div class="results-card">
+    <span class="results-icon" id="results-icon">🏆</span>
+    <div class="results-title" id="results-title">Kapitel klart!</div>
+    <div class="results-stars" id="results-stars">⭐⭐⭐</div>
+    <div class="results-stats">
+      <div class="results-stat">
+        <span class="results-stat-val" id="res-correct">6</span>
+        <span>Rätt svar</span>
+      </div>
+      <div class="results-stat">
+        <span class="results-stat-val" id="res-xp">+600</span>
+        <span>XP vunnet</span>
+      </div>
+      <div class="results-stat">
+        <span class="results-stat-val" id="res-streak">3</span>
+        <span>Max kombo</span>
+      </div>
+    </div>
+    <div class="achievements-earned" id="results-achievements"></div>
+    <div class="results-btns">
+      <button class="btn btn-primary" onclick="goToMap()">🗺️ Tillbaka till kartan</button>
+      <button class="btn btn-secondary" id="retry-btn" onclick="retryChapter()">🔄 Försök igen</button>
+    </div>
+  </div>
+</div>
+
+<!-- VICTORY SCREEN -->
+<div id="screen-victory" class="screen hidden">
+  <div class="confetti">🎉🏆🎊</div>
+  <div class="victory-title">Du är Mästare av Medeltiden!</div>
+  <div class="victory-card">
+    <div style="font-size:64px;margin-bottom:16px">👑</div>
+    <h2 style="font-size:22px;color:#3a1a08;margin-bottom:12px">Hjälte! Du har klararat alla 8 kapitel!</h2>
+    <p style="color:#5a3010;font-size:15px;line-height:1.7;margin-bottom:20px">
+      Du har rest genom hela Sveriges medeltid – från år 1050 till 1523! 
+      Du vet nu om Birger Jarl, Digerdöden, Heliga Birgitta, Kalmarunionen 
+      och hur Gustav Vasa skapade det moderna Sverige. Imponerande!
+    </p>
+    <div id="victory-stats" style="margin-bottom:20px"></div>
+    <button class="btn btn-primary" onclick="goToMap()">🗺️ Se din karta</button>
+  </div>
+</div>
+
+<!-- ACHIEVEMENTS SCREEN -->
+<div id="screen-achievements" class="screen hidden">
+  <div class="achievements-title">🏆 Mina Troféer</div>
+  <div class="achievements-grid" id="achievements-grid"></div>
+  <button class="btn btn-secondary" style="margin-top:12px" onclick="goToMap()">← Tillbaka till kartan</button>
+</div>
+
+<script>
+// ===== GAME DATA =====
+const CHAPTERS = [
+  {
+    id: 0, icon: '📚', name: 'Historiens Detektiver',
+    desc: 'Hur vet vi om medeltiden?',
+    color: '#5a3a10',
+    questions: [
+      { q: 'Vilka två typer av bevis använder historiker för att lära sig om medeltiden?',
+        a: ['Foton och videoinspelningar','Gamla tidningar och radio','Muntliga berättelser och konstverk','Skriftliga källor och arkeologiska kvarlevor'],
+        correct: 3, exp: 'Historiker använder skriftliga källor (texter, lagar, diplom) och arkeologiska kvarlevor (fynd i marken)!' },
+      { q: 'Vad heter metoden som studerar trädens årsringar för att datera gamla hus?',
+        a: ['C14-metoden','Osteologi','Karbonanalys','Dendrokronologi'],
+        correct: 3, exp: 'Dendrokronologi (av det grekiska "dendro" = träd) kan tala om exakt vilket år ett trähus byggdes!' },
+      { q: 'Vad är en osteolog?',
+        a: ['En expert på gamla stenar','En expert på kyrkliga texter','En benspecialist som studerar skelett','En expert på gamla mynt'],
+        correct: 2, exp: 'Osteologer studerar medeltida skelett och kan avläsa hur hårt folk arbetade och vilka sjukdomar de hade!' },
+      { q: 'Vilket språk använde kyrkans män när de skrev under medeltiden?',
+        a: ['Svenska','Tyska','Franska','Latin'],
+        correct: 3, exp: 'Latin var kyrkans och vetenskapens språk. De flesta vanliga människor förstod inte latin!' },
+      { q: 'Vad heter en av de äldsta nedskrivna källorna på svenska, från 1200-talet?',
+        a: ['Norska krönikan','Stockholms stadsbok','Den svenska bibeln','Äldre Västgötalagen'],
+        correct: 3, exp: 'Äldre Västgötalagen berättar om hur man såg på brott, straff och ägande under medeltiden!' },
+      { q: 'Varför vet vi så lite om vanliga bönder från medeltiden?',
+        a: ['Bönderna bodde i andra länder','Bönderna var hemliga agenter','Bönderna brände sina dokument','Kyrkans skribenter fokuserade på samhällets toppskikt, inte vanligt folk'],
+        correct: 3, exp: 'Bönderna utgjorde 90% av befolkningen men nämns sällan. Arkeologin hjälper oss att förstå deras liv!' }
+    ]
+  },
+  {
+    id: 1, icon: '✝️', name: 'Kristendomens Intåg',
+    desc: 'Hur kristendomen förändrade Sverige',
+    color: '#3a2a6a',
+    questions: [
+      { q: 'Ungefär vilket år börjar Sveriges medeltid?',
+        a: ['793','1000','1200','1050'],
+        correct: 3, exp: 'År 1050 markerar slutet på vikingatiden och början på det kristna medeltida Sverige!' },
+      { q: 'Vad hette den administrativa enheten kring en sockenkyrka?',
+        a: ['Härad','Borg','Gård','Socken'],
+        correct: 3, exp: 'Landet delades in i socknar när kristendomen kom. Prästen i socknen var en av de mäktigaste i lokalsamhället!' },
+      { q: 'Vad innebar "tionde" för bönderna?',
+        a: ['En dans vid kyrkan','Den tionde månaden på medeltidskalendern','Tio dagars obligatoriskt arbete per år','En kyrkoskatt – en tiondel av all produktion'],
+        correct: 3, exp: 'Bönderna tvingades betala en tiondel av allt de producerade – spannmål, smör och kött – till kyrkan!' },
+      { q: 'Vad var klostren viktiga för under medeltiden?',
+        a: ['De var militärbaser och fängelser','De var marknadsplatser','De var nöjesfält','De var kunskapscentrum och sjukhus'],
+        correct: 3, exp: 'Klostren hade bibliotek, kopierade böcker för hand och fungerade som sjukhus med medicinalväxter!' },
+      { q: 'Till vem bad vanliga människor istället för direkt till den alltsmäktige Guden?',
+        a: ['Till kungen','Till fogden','Till munkarna','Till helgon'],
+        correct: 3, exp: 'Helgon var personer som dött och gjort goda gärningar. Man bad dem om skydd mot pest, missväxt och krig!' },
+      { q: 'Vad var det officiella syftet med de nordiska korstågen österut?',
+        a: ['Att erövra Jerusalem','Att handla med arabiska köpmän','Att utforska nya länder','Att tvångskristna hedningar i Finland och Baltikum'],
+        correct: 3, exp: 'I verkligheten handlade korstågen lika mycket om makt och handel som om religion!' }
+    ]
+  },
+  {
+    id: 2, icon: '⚖️', name: 'Birger Jarl & Lagar',
+    desc: 'Lagarna som skapade Sverige',
+    color: '#2a5a2a',
+    questions: [
+      { q: 'Vad var Birger Jarls titel? (Han var INTE kung!)',
+        a: ['Biskop','Fogde','Riddare','Jarl'],
+        correct: 3, exp: 'Birger Jarl var jarlen – kungens närmaste man. Trots att han aldrig var kung styrde han riket med järnhand!' },
+      { q: 'Vilka var Birger Jarls fyra fridslagar?',
+        a: ['Borgfrid, marknadsfrid, sjöfrid och skogsfrid','Bondefrid, prästfrid, ridderfrid och köpmannafrid','Stadsfrid, landsfrid, vattenfrid och luftfrid','Kvinnofrid, hemfrid, kyrkofrid och tingsfrid'],
+        correct: 3, exp: 'Fridslagarna minskade våldet och blodshämnden. De flyttade makten från lokala hövdingar till kronan!' },
+      { q: 'Vad innebar Magnus Ladulås tillnamn "Ladulås"?',
+        a: ['Han uppfann låset för lador','Han gömde guld i lador','Han var expert på att bygga lador','Han förbjöd stormän att tvinga bönder på gratis mat och husrum'],
+        correct: 3, exp: 'Magnus Ladulås "satte lås på bondens lada" – han förbjöd den fruktade våldgästningen!' },
+      { q: 'Vilket år utfärdades Alsnö stadga som formellt skapade den svenska adeln?',
+        a: ['1250','1300','1320','1280'],
+        correct: 3, exp: '1280 bestämde Magnus Ladulås att stormän som försåg kungen med rustad riddare slapp betala skatt – adeln var född!' },
+      { q: 'Vad dominerade handeln i Östersjön under medeltiden?',
+        a: ['De engelska köpmännen','De svenska borgarna','De danska vikingarna','Hansan (tyskt handelförbund)'],
+        correct: 3, exp: 'Hansan var ett massivt tyskt handelsförbund. Deras inflytande syns än idag i svenska lånord som "stad" och "fönster"!' },
+      { q: 'Vad hette Hansans stora handelsskepp?',
+        a: ['Drakbåtar','Knarrar','Triremer','Koggar'],
+        correct: 3, exp: 'Hansans koggar var stora, rymliga skepp som dominerade all handel i Östersjön!' }
+    ]
+  },
+  {
+    id: 3, icon: '💀', name: 'Digerdöden',
+    desc: 'Europas värsta katastrof',
+    color: '#4a1a1a',
+    questions: [
+      { q: 'Vilket år slog Digerdöden till i Sverige?',
+        a: ['1300','1330','1370','1350'],
+        correct: 3, exp: '1350 drabbades Sverige av den fruktansvärda pestepidemin som svepte in från Europa via handelsfartyg!' },
+      { q: 'Hur spreds pestbakterien som orsakade Digerdöden?',
+        a: ['Via förorenat dricksvatten','Genom att andas kall luft','Via kontakt med sjuka (genom luften)','Via loppor på svarta råttor som följde med Hansans handelsfartyg'],
+        correct: 3, exp: 'Lopporna som levde på råttorna spred pesten. Råttorna dolde sig på de stora handelsfartygen!' },
+      { q: 'Hur stor del av Sveriges befolkning dog ungefär under Digerdöden?',
+        a: ['En tiondel','En fjärdedel','Nästan hela befolkningen','En tredjedel till hälften'],
+        correct: 3, exp: 'Minst en tredjedel – kanske upp emot hälften – av Sveriges befolkning dog på bara några fasansfulla år!' },
+      { q: 'Vad trodde folk på 1300-talet var orsaken till pesten?',
+        a: ['Bakterier och dålig hygien','Giftiga växter','Dålig mat','Guds straff för människornas synder'],
+        correct: 3, exp: 'Man visste ingenting om bakterier. Folk trodde pesten var ett straff från Gud!' },
+      { q: 'Vad hände med de bönder och drängar som överlevde Digerdöden?',
+        a: ['De fick betala ännu mer skatt','De måste flytta till städerna','De förlorade sina gårdar','De fick det bättre – brist på folk gav dem förhandlingsstyrka'],
+        correct: 3, exp: 'Paradoxalt nog – de fattiga som överlevde fick plötsligt makt eftersom adeln desperat behövde arbetsfolk!' },
+      { q: 'Vad kallas de gårdar som övergavs när hela familjer dog i pesten?',
+        a: ['Spökgårdar','Pestgårdar','Tomtegårdar','Ödegårdar'],
+        correct: 3, exp: 'Tusentals ödegårdar spred sig. Jordbruket kollapsade och hela landskap ödelades!' }
+    ]
+  },
+  {
+    id: 4, icon: '🙏', name: 'Heliga Birgitta',
+    desc: 'Sveriges mest kända medeltida kvinna',
+    color: '#4a2a6a',
+    questions: [
+      { q: 'Vilket år dog Heliga Birgitta?',
+        a: ['1350','1391','1400','1373'],
+        correct: 3, exp: 'Birgitta dog 1373 i Rom, nästan 20 år innan hon helgonförklarades!' },
+      { q: 'Vad för slags upplevelser fick Birgitta som övertygade henne om en gudomlig kallelse?',
+        a: ['Profetiska drömmar om krig och eldar','Förmågan att läka sjuka','Trolldomskunster och magi','Intensiva uppenbarelser som språkrör åt Kristus och Jungfru Maria'],
+        correct: 3, exp: 'Birgittas uppenbarelser nedtecknades och spreds i hela den kristna världen!' },
+      { q: 'Vad var Birgittas stora livsmål?',
+        a: ['Att bli drottning av Sverige','Att besegra Digerdöden','Att skriva om landets lagar','Att starta en ny klosterorden i Vadstena'],
+        correct: 3, exp: 'Birgitta reste hela vägen till Rom under brinnande pestutbrott för att få tillstånd att starta klostret!' },
+      { q: 'Vilket år helgonförklarades Birgitta officiellt av påven?',
+        a: ['1373','1380','1400','1391'],
+        correct: 3, exp: 'Nästan 20 år efter sin död helgonförklarades Birgitta 1391 – en enorm ära för Sverige!' },
+      { q: 'Vad vågade Birgitta göra som var ovanligt för en kvinna på 1300-talet?',
+        a: ['Segla ensam till Amerika','Starta ett handelskompani','Leda en armé i strid','Öppet kritisera den svenska kungen och mäktiga biskopar'],
+        correct: 3, exp: 'Birgitta skrämdes inte av mäktiga män. Hon talade ut mot synd och orättvisor!' },
+      { q: 'Birgitta kom från vilken samhällsklass?',
+        a: ['Fattiga bönder','Köpmän i staden','Klosterorden','Högadeln, nära besläktad med kungahuset'],
+        correct: 3, exp: 'Birgitta var en av 1300-talets mäktigaste kvinnor som ändå valde ett liv i Guds tjänst!' }
+    ]
+  },
+  {
+    id: 5, icon: '👑', name: 'Kalmarunionen',
+    desc: 'Nordens stora kungadöme',
+    color: '#5a4a10',
+    questions: [
+      { q: 'Vilket år bildades Kalmarunionen?',
+        a: ['1350','1380','1420','1397'],
+        correct: 3, exp: '1397 i Kalmar stad bildades det mäktiga förbundet som samlade hela Norden under en krona!' },
+      { q: 'Vilka länder ingick i Kalmarunionen?',
+        a: ['Sverige, Norge och Ryssland','Sverige, Danmark och Polen','Sverige, Finland och Estland','Sverige, Norge och Danmark (inkl. Finland, Island och Grönland)'],
+        correct: 3, exp: 'Kalmarunionen var enorm – hela Norden, inklusive Finland, Island och Grönland var med!' },
+      { q: 'Vem var arkitekten som skapade Kalmarunionen?',
+        a: ['Birger Jarl','Magnus Ladulås','Engelbrekt Engelbrektsson','Drottning Margareta'],
+        correct: 3, exp: 'Margareta var en politisk mästare som skapade Nordens starkaste maktcentrum!' },
+      { q: 'Vad kallades Drottning Margareta av sina fiender?',
+        a: ['Järnjungfrun','Den kallhjärtade','Den skräckinjagande','Kung byxlös'],
+        correct: 3, exp: 'Hennes manliga fiender kallade henne "kung byxlös" – men det hindrade henne inte alls!' },
+      { q: 'Varför bildades Kalmarunionen?',
+        a: ['Att förena Europa mot Osmanska riket','Att handla med Asien','Att sprida kristendomen norrut','Att stoppa det tyska hotet (Hansan) och skapa stabilitet i Norden'],
+        correct: 3, exp: 'Hansan och nordtyska furstar hotade ta över Norden. Unionen var svaret på det hotet!' },
+      { q: 'Hur finansierade unionskungarna sina dyra krig i norra Tyskland?',
+        a: ['Genom att sälja guld och silver','Genom att ta lån från påven','Genom att sälja järn','Genom att höja skatterna i Sverige'],
+        correct: 3, exp: 'De svenska bönderna fick betala priset för kungarnas utländska krig. Det skapade ett enormt hat!' }
+    ]
+  },
+  {
+    id: 6, icon: '⚔️', name: 'Uppror och Blodbad',
+    desc: 'Böndernas revolt och en tragedi',
+    color: '#6a1a1a',
+    questions: [
+      { q: 'Vilket år bröt Engelbrektsupproret ut?',
+        a: ['1420','1450','1470','1434'],
+        correct: 3, exp: '1434 reste sig bönderna och bergsmännen under Engelbrekt. Det var ett av medeltidens viktigaste uppror!' },
+      { q: 'Varifrån kom upprorsledaren Engelbrekt Engelbrektsson?',
+        a: ['Stockholm','Gotland','Skåne','Bergslagen'],
+        correct: 3, exp: 'Engelbrekt var frälseman från järn- och kopparproducerande Bergslagen!' },
+      { q: 'Vad hände med de hatade fogdarna under Engelbrekts uppror?',
+        a: ['De fick pengar för att sluta','De sattes i fängelse','De tvingades arbeta som bönder','De jagades ut och fästningarna brändes ner'],
+        correct: 3, exp: 'Bönderna tågade från borg till borg och jagade ut fogdarna med raseri!' },
+      { q: 'Vad var den historiska betydelsen av Engelbrekts uppror?',
+        a: ['Det ledde direkt till Kalmarunionen','Det avskaffade skatterna permanent','Det ledde till att Sverige gick med i Hansan','Det visade att bönderna var en maktfaktor – ett förstadium till riksdagen'],
+        correct: 3, exp: 'Engelbrekt kallade till möten där BÖNDERNA fick vara med och bestämma – ett embryo till den svenska riksdagen!' },
+      { q: 'Vad hände under Stockholms blodbad 1520?',
+        a: ['En stor stadsbrand förstörde Stockholm','En nordisk flotta sjönk i hamnen','Digerdöden kom tillbaka till Sverige','Den danske kungen Kristian II avrättade nästan hela den svenska makteliten'],
+        correct: 3, exp: 'Under täckmanteln av en fest lockade Kristian II den svenska adeln – och lät sedan hugga av huvudet på dem!' },
+      { q: 'Vem var Kristian II?',
+        a: ['En svensk kung','En tysk köpman','En påve i Rom','Den danske kungen som genomförde Stockholms blodbad'],
+        correct: 3, exp: 'Kristian II trodde att han kunde krossa motståndet mot unionen för alltid. Men han hade fel...' }
+    ]
+  },
+  {
+    id: 7, icon: '🏰', name: 'Medeltidens Slut',
+    desc: 'Hur Sverige blev ett fritt rike',
+    color: '#1a3a5a',
+    questions: [
+      { q: 'Vilket år brukar historiker anse att medeltiden slutade i Sverige?',
+        a: ['1500','1515','1530','1523'],
+        correct: 3, exp: '1523 väljs Gustav Vasa till kung. Medeltiden är slut och Vasatiden börjar!' },
+      { q: 'Vem var Gustav Vasa?',
+        a: ['En dansk prins','En biskop som startade reformationen','En tysk köpman','En ung adelsman som överlevde Stockholms blodbad och ledde uppror mot Danmark'],
+        correct: 3, exp: 'Gustav Vasa överlevde blodbadet och flydde. Han samlade bönderna i Dalarna och ledde frihetsupproret!' },
+      { q: 'Var samlade Gustav Vasa folket till sitt frihetsuppror?',
+        a: ['I Stockholm','I Bergslagen','I Göteborg','I Dalarna'],
+        correct: 3, exp: 'Dalaborna var kända som frihetsälskare. Gustav Vasa vädjade om hjälp mot danskarna!' },
+      { q: 'Vad hände med den katolska kyrkan när Vasatiden började?',
+        a: ['Kyrkan blev ännu starkare','Kyrkan flyttade till Danmark','Kyrkan fortsatte som förut','Kyrkans makt bröts under reformationen'],
+        correct: 3, exp: 'Gustav Vasa bröt med Rom och genomförde reformationen – Sverige blev protestantiskt!' },
+      { q: 'Vad innebar medeltidens slut för Kalmarunionen?',
+        a: ['Unionen fortsatte under ett nytt namn','Sverige gick med igen senare','Unionen utvidgades','Kalmarunionen var för alltid upplöst'],
+        correct: 3, exp: '1523 var unionen historia. Sverige skulle aldrig mer ingå i en sådan nordisk union!' },
+      { q: 'Sätt händelserna i rätt ordning. Vilket hände SIST av dessa?',
+        a: ['Birger Jarl stiftar fridslagarna','Kalmarunionen bildas (1397)','Digerdöden drabbar Sverige (1350)','Gustav Vasa väljs till kung (1523)'],
+        correct: 3, exp: 'Birger Jarl → Digerdöden 1350 → Kalmarunionen 1397 → Gustav Vasa 1523. Nu kan du hela tidslinjen!' }
+    ]
+  }
+];
+
+const ACHIEVEMENTS = [
+  { id: 'first_correct', name: 'Första Rätt!', desc: 'Svara rätt för första gången', icon: '🎯' },
+  { id: 'streak_3', name: 'Hetare än eld!', desc: 'Tre rätt i rad', icon: '🔥' },
+  { id: 'streak_5', name: 'Eldboll!', desc: 'Fem rätt i rad', icon: '💥' },
+  { id: 'no_mistakes', name: 'Perfekt!', desc: 'Klara ett kapitel utan misstag', icon: '🌟' },
+  { id: 'chapter_0', name: 'Historiens Detektiv', desc: 'Klara kapitel 1', icon: '📚' },
+  { id: 'chapter_1', name: 'Guds Tjänare', desc: 'Klara kapitel 2', icon: '✝️' },
+  { id: 'chapter_2', name: 'Laglärare', desc: 'Klara kapitel 3', icon: '⚖️' },
+  { id: 'chapter_3', name: 'Pestöverlevare', desc: 'Klara kapitel 4', icon: '💀' },
+  { id: 'chapter_4', name: 'Heligt Uppdrag', desc: 'Klara kapitel 5', icon: '🙏' },
+  { id: 'chapter_5', name: 'Unionsbyggare', desc: 'Klara kapitel 6', icon: '👑' },
+  { id: 'chapter_6', name: 'Upprorsmakare', desc: 'Klara kapitel 7', icon: '⚔️' },
+  { id: 'chapter_7', name: 'Frihetens Hjälte', desc: 'Klara alla 8 kapitel', icon: '🏰' },
+  { id: 'all_chapters', name: 'Mästare av Medeltiden!', desc: 'Klara alla 8 kapitel', icon: '🏆' },
+  { id: 'xp_500', name: 'Erfaren Riddare', desc: 'Samla 500 XP', icon: '🪙' },
+];
+
+const LEVELS = [
+  { level: 1, name: 'Bonde', icon: '🌾', xpRequired: 0 },
+  { level: 2, name: 'Hantverkare', icon: '🔨', xpRequired: 300 },
+  { level: 3, name: 'Köpman', icon: '⚖️', xpRequired: 700 },
+  { level: 4, name: 'Riddare', icon: '🛡️', xpRequired: 1200 },
+  { level: 5, name: 'Adelsman', icon: '📜', xpRequired: 1800 },
+  { level: 6, name: 'Kung', icon: '👑', xpRequired: 2500 },
+];
+
+const MASCOT_CORRECT = [
+  'Utmärkt! Du tänker som en historiker! 🌟',
+  'Fantastiskt! Det stämmer precis! ✨',
+  'Ja! Du har koll på medeltiden! 👏',
+  'Bravo! En sann tidsresenär! 🎉',
+  'Perfekt! Historikerna skulle vara stolta! 📜',
+];
+const MASCOT_WRONG = [
+  'Aj då! Men nu vet du svaret! 💪',
+  'Inte riktigt – men det är lätt att blanda ihop! 📚',
+  'Oops! Kom ihåg förklaringen så vet du det nästa gång! 🧠',
+  'Nära ögat! Historia är knepigt ibland! ⚡',
+];
+const MASCOT_STREAK = [
+  '🔥 KOMBO! Du är på gång!',
+  '💥 ELDBOLL! Tre rätt i rad!',
+  '⚡ MAGISKT! Fortsätt så här!',
+];
+const MASCOT_INTRO = [
+  'Välkommen, tappre äventyrare! Jag är Tidsmästaren! 🧙‍♂️',
+  'Dags att resa tillbaka i tid! Är du redo? ⚔️',
+  'Låt oss se hur mycket du kan om medeltiden! 📜',
+];
+
+// ===== GAME STATE =====
+const SAVE_KEY = 'medeltidsaventyret_v2';
+let state = {};
+let quiz = {};
+
+function defaultState() {
+  return {
+    playerName: '',
+    xp: 0,
+    chapters: {},
+    achievements: [],
+    stats: { totalCorrect: 0, maxStreak: 0 }
+  };
+}
+
+function saveGame() {
+  localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+}
+
+function loadGame() {
+  const s = localStorage.getItem(SAVE_KEY);
+  return s ? JSON.parse(s) : null;
+}
+
+function getLevel(xp) {
+  let lv = LEVELS[0];
+  for (const l of LEVELS) { if (xp >= l.xpRequired) lv = l; }
+  return lv;
+}
+
+// ===== AUDIO =====
+let audioCtx = null;
+function getAudio() {
+  if (!audioCtx) {
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
+  }
+  return audioCtx;
+}
+function tone(freq, start, dur, vol=0.25, type='sine') {
+  const ctx = getAudio(); if (!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.type = type; osc.frequency.value = freq;
+  gain.gain.setValueAtTime(vol, ctx.currentTime + start);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + start + dur);
+  osc.start(ctx.currentTime + start);
+  osc.stop(ctx.currentTime + start + dur + 0.05);
+}
+function playSound(type) {
+  try {
+    if (type === 'correct') { tone(523,0,0.08); tone(659,0.09,0.08); tone(784,0.18,0.15); }
+    else if (type === 'wrong') { tone(220,0,0.3,0.2,'sawtooth'); }
+    else if (type === 'complete') { [523,659,784,1047].forEach((f,i)=>tone(f,i*0.12,0.18)); }
+    else if (type === 'levelup') { [392,494,587,784,1047].forEach((f,i)=>tone(f,i*0.1,0.2)); }
+  } catch(e) {}
+}
+
+// ===== SCREEN MANAGEMENT =====
+function showScreen(id) {
+  ['screen-start','screen-map','screen-quiz','screen-results','screen-victory','screen-achievements']
+    .forEach(s => document.getElementById(s).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo(0, 0);
+}
+
+// ===== START SCREEN =====
+window.addEventListener('load', () => {
+  const saved = loadGame();
+  if (saved && saved.playerName) {
+    document.getElementById('name-input').value = saved.playerName;
+    const lv = getLevel(saved.xp);
+    document.getElementById('returning-info').classList.remove('hidden');
+    document.getElementById('returning-info').innerHTML =
+      `Välkommen tillbaka, ${saved.playerName}! Du är ${lv.icon} ${lv.name} med ${saved.xp} XP.`;
+  }
+  document.getElementById('name-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') startGame();
+  });
+});
+
+function startGame() {
+  const name = document.getElementById('name-input').value.trim();
+  if (!name) { document.getElementById('name-input').style.borderColor='#c00'; return; }
+  const saved = loadGame();
+  if (saved && saved.playerName === name) {
+    state = saved;
+  } else {
+    state = defaultState();
+    state.playerName = name;
+    saveGame();
+  }
+  renderMap();
+  showScreen('screen-map');
+}
+
+function resetGame() {
+  if (!confirm('Är du säker? All din progress raderas!')) return;
+  localStorage.removeItem(SAVE_KEY);
+  state = defaultState();
+  showScreen('screen-start');
+}
+
+// ===== MAP SCREEN =====
+function renderMap() {
+  const lv = getLevel(state.xp);
+  document.getElementById('hud-name').textContent = '👤 ' + state.playerName;
+  document.getElementById('hud-xp').textContent = '🪙 ' + state.xp + ' XP';
+  document.getElementById('hud-level').textContent = lv.icon + ' Lv.' + lv.level + ' ' + lv.name;
+
+  const grid = document.getElementById('chapters-grid');
+  grid.innerHTML = '';
+  CHAPTERS.forEach((ch, idx) => {
+    const done = state.chapters[idx];
+    const unlocked = idx === 0 || state.chapters[idx - 1];
+    const stars = done ? done.stars : 0;
+    const starStr = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+
+    const card = document.createElement('div');
+    card.className = 'chapter-card' + (unlocked ? '' : ' locked');
+    card.innerHTML = `
+      <span class="chapter-icon">${ch.icon}</span>
+      <div class="chapter-name">${ch.name}</div>
+      <div class="chapter-desc">${ch.desc}</div>
+      <div class="chapter-stars">${done ? starStr : '☆☆☆'}</div>
+      ${!unlocked ? '<div class="lock-overlay">🔒</div>' : ''}
+    `;
+    if (unlocked) card.onclick = () => startChapter(idx);
+    grid.appendChild(card);
+  });
+
+  // Check all complete
+  const allDone = CHAPTERS.every((_, i) => state.chapters[i]);
+  if (allDone && !state._victoryShown) {
+    state._victoryShown = true;
+    saveGame();
+    setTimeout(() => showVictory(), 300);
+  }
+}
+
+function goToMap() {
+  renderMap();
+  showScreen('screen-map');
+}
+
+// ===== ACHIEVEMENTS =====
+function unlockAchievement(id) {
+  if (!state.achievements.includes(id)) {
+    state.achievements.push(id);
+    return true;
+  }
+  return false;
+}
+
+function checkAchievements(correctCount, mistakes, streak) {
+  const unlocked = [];
+  if (correctCount >= 1 && unlockAchievement('first_correct')) unlocked.push('first_correct');
+  if (streak >= 3 && unlockAchievement('streak_3')) unlocked.push('streak_3');
+  if (streak >= 5 && unlockAchievement('streak_5')) unlocked.push('streak_5');
+  if (mistakes === 0 && unlockAchievement('no_mistakes')) unlocked.push('no_mistakes');
+  if (state.xp >= 500 && unlockAchievement('xp_500')) unlocked.push('xp_500');
+  const chId = 'chapter_' + quiz.chapterIdx;
+  if (unlockAchievement(chId)) unlocked.push(chId);
+  if (CHAPTERS.every((_, i) => state.chapters[i]) && unlockAchievement('all_chapters')) unlocked.push('all_chapters');
+  return unlocked;
+}
+
+function showAchievements() {
+  const grid = document.getElementById('achievements-grid');
+  grid.innerHTML = '';
+  ACHIEVEMENTS.forEach(a => {
+    const unlocked = state.achievements.includes(a.id);
+    const card = document.createElement('div');
+    card.className = 'ach-card' + (unlocked ? '' : ' locked-ach');
+    card.innerHTML = `<span class="ach-icon">${a.icon}</span><div class="ach-name">${a.name}</div><div class="ach-desc">${unlocked ? a.desc : '???'}</div>`;
+    grid.appendChild(card);
+  });
+  showScreen('screen-achievements');
+}
+
+// ===== QUIZ =====
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startChapter(idx) {
+  const ch = CHAPTERS[idx];
+  // Shuffle questions
+  const shuffledQ = shuffle(ch.questions);
+  quiz = {
+    chapterIdx: idx,
+    questions: shuffledQ,
+    qIdx: 0,
+    hearts: 3,
+    xpGained: 0,
+    correctCount: 0,
+    mistakes: 0,
+    streak: 0,
+    maxStreak: 0,
+    combo: 1,
+    answered: false,
+  };
+
+  document.getElementById('quiz-chapter-label').textContent = ch.icon + ' ' + ch.name;
+  setMascot(MASCOT_INTRO[Math.floor(Math.random() * MASCOT_INTRO.length)]);
+  renderQuestion();
+  showScreen('screen-quiz');
+}
+
+function retryChapter() {
+  startChapter(quiz.chapterIdx);
+}
+
+function renderQuestion() {
+  const q = quiz.questions[quiz.qIdx];
+  quiz.answered = false;
+
+  // HUD
+  const heartsArr = '❤️'.repeat(quiz.hearts) + '🖤'.repeat(3 - quiz.hearts);
+  document.getElementById('quiz-hearts').textContent = heartsArr;
+  document.getElementById('quiz-xp').textContent = '🪙 ' + (state.xp + quiz.xpGained) + ' XP';
+  const comboEl = document.getElementById('quiz-combo');
+  if (quiz.combo >= 2) {
+    comboEl.textContent = '🔥 x' + quiz.combo;
+    comboEl.classList.remove('hidden');
+  } else {
+    comboEl.classList.add('hidden');
+  }
+
+  // Progress
+  const pct = (quiz.qIdx / quiz.questions.length) * 100;
+  document.getElementById('quiz-progress-bar').style.width = pct + '%';
+
+  // Question
+  document.getElementById('question-num').textContent = 'Fråga ' + (quiz.qIdx + 1) + ' av ' + quiz.questions.length;
+  document.getElementById('question-text').textContent = q.q;
+
+  // Shuffle answer order for display but track correct
+  const indices = [0, 1, 2, 3];
+  const shuffled = shuffle(indices);
+  quiz.currentShuffled = shuffled;
+  quiz.displayCorrect = shuffled.indexOf(q.correct);
+
+  const grid = document.getElementById('answers-grid');
+  grid.innerHTML = '';
+  shuffled.forEach((origIdx, displayIdx) => {
+    const btn = document.createElement('button');
+    btn.className = 'answer-btn';
+    btn.textContent = ['A','B','C','D'][displayIdx] + '. ' + q.a[origIdx];
+    btn.onclick = () => handleAnswer(displayIdx);
+    grid.appendChild(btn);
+  });
+
+  // Hide explanation and next button
+  document.getElementById('explanation-box').classList.add('hidden');
+  document.getElementById('next-btn').classList.add('hidden');
+}
+
+function setMascot(text) {
+  document.getElementById('mascot-text').textContent = text;
+}
+
+function floatXP(amount, btn) {
+  const el = document.createElement('div');
+  el.className = 'xp-float';
+  el.textContent = '+' + amount + ' XP!';
+  const rect = btn ? btn.getBoundingClientRect() : {left: window.innerWidth/2, top: window.innerHeight/2};
+  el.style.left = rect.left + 'px';
+  el.style.top = (rect.top + window.scrollY) + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1600);
+}
+
+function handleAnswer(displayIdx) {
+  if (quiz.answered) return;
+  quiz.answered = true;
+
+  const q = quiz.questions[quiz.qIdx];
+  const isCorrect = displayIdx === quiz.displayCorrect;
+
+  const btns = document.querySelectorAll('.answer-btn');
+  btns.forEach(b => b.disabled = true);
+
+  if (isCorrect) {
+    btns[displayIdx].classList.add('correct');
+    quiz.streak++;
+    quiz.maxStreak = Math.max(quiz.maxStreak, quiz.streak);
+    quiz.correctCount++;
+
+    if (quiz.streak >= 4) quiz.combo = 3;
+    else if (quiz.streak >= 2) quiz.combo = 2;
+    else quiz.combo = 1;
+
+    const xp = 100 * quiz.combo;
+    quiz.xpGained += xp;
+    floatXP(xp, btns[displayIdx]);
+    playSound('correct');
+
+    let mascotMsg = MASCOT_CORRECT[Math.floor(Math.random() * MASCOT_CORRECT.length)];
+    if (quiz.streak >= 3) mascotMsg = MASCOT_STREAK[Math.min(quiz.streak - 3, MASCOT_STREAK.length - 1)];
+    setMascot(mascotMsg);
+    document.getElementById('explanation-title').textContent = '✅ Rätt svar!';
+  } else {
+    btns[displayIdx].classList.add('wrong');
+    btns[quiz.displayCorrect].classList.add('correct');
+    quiz.streak = 0;
+    quiz.combo = 1;
+    quiz.mistakes++;
+    quiz.hearts--;
+
+    playSound('wrong');
+    setMascot(MASCOT_WRONG[Math.floor(Math.random() * MASCOT_WRONG.length)]);
+    document.getElementById('explanation-title').textContent = '❌ Fel svar!';
+
+    // Update hearts display
+    const heartsArr = '❤️'.repeat(quiz.hearts) + '🖤'.repeat(3 - quiz.hearts);
+    document.getElementById('quiz-hearts').textContent = heartsArr;
+    document.getElementById('quiz-hearts').classList.add('shake');
+    setTimeout(() => document.getElementById('quiz-hearts').classList.remove('shake'), 300);
+  }
+
+  document.getElementById('explanation-text').textContent = q.exp;
+  document.getElementById('explanation-box').classList.remove('hidden');
+  document.getElementById('next-btn').classList.remove('hidden');
+
+  // Update combo display
+  const comboEl = document.getElementById('quiz-combo');
+  if (quiz.combo >= 2) {
+    comboEl.textContent = '🔥 x' + quiz.combo;
+    comboEl.classList.remove('hidden');
+  } else {
+    comboEl.classList.add('hidden');
+  }
+  document.getElementById('quiz-xp').textContent = '🪙 ' + (state.xp + quiz.xpGained) + ' XP';
+
+  if (quiz.hearts <= 0) {
+    document.getElementById('next-btn').textContent = 'Se resultat →';
+  } else {
+    document.getElementById('next-btn').textContent = quiz.qIdx + 1 >= quiz.questions.length ? 'Se resultat →' : 'Nästa fråga →';
+  }
+}
+
+function nextQuestion() {
+  if (quiz.hearts <= 0 || quiz.qIdx + 1 >= quiz.questions.length) {
+    completeChapter();
+  } else {
+    quiz.qIdx++;
+    renderQuestion();
+  }
+}
+
+function completeChapter() {
+  // Calculate stars
+  let stars;
+  if (quiz.mistakes === 0) stars = 3;
+  else if (quiz.mistakes <= 2) stars = 2;
+  else stars = 1;
+
+  // Update state
+  const prev = state.chapters[quiz.chapterIdx];
+  if (!prev || stars > prev.stars) {
+    state.chapters[quiz.chapterIdx] = { stars, completed: true };
+  }
+
+  // XP
+  const bonusXP = stars === 3 ? 200 : stars === 2 ? 100 : 50;
+  const totalXP = quiz.xpGained + bonusXP;
+  const oldXP = state.xp;
+  state.xp += totalXP;
+  state.stats.totalCorrect = (state.stats.totalCorrect || 0) + quiz.correctCount;
+  state.stats.maxStreak = Math.max(state.stats.maxStreak || 0, quiz.maxStreak);
+
+  // Check level up
+  const oldLv = getLevel(oldXP).level;
+  const newLv = getLevel(state.xp).level;
+  if (newLv > oldLv) playSound('levelup');
+  else playSound('complete');
+
+  // Achievements
+  const unlocked = checkAchievements(quiz.correctCount, quiz.mistakes, quiz.maxStreak);
+  saveGame();
+
+  // Render results
+  const starStr = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+  document.getElementById('results-icon').textContent = stars === 3 ? '🏆' : stars === 2 ? '🌟' : '📜';
+  document.getElementById('results-title').textContent = stars === 3 ? 'Perfekt! Fantastiskt jobbat!' : stars === 2 ? 'Bra jobbat!' : 'Klarat! Försök igen för fler stjärnor!';
+  document.getElementById('results-stars').textContent = starStr;
+  document.getElementById('res-correct').textContent = quiz.correctCount + '/' + quiz.questions.length;
+  document.getElementById('res-xp').textContent = '+' + totalXP;
+  document.getElementById('res-streak').textContent = quiz.maxStreak;
+
+  const achDiv = document.getElementById('results-achievements');
+  achDiv.innerHTML = '';
+  if (unlocked.length > 0) {
+    achDiv.innerHTML = '<div style="font-size:14px;color:#5a3010;margin-bottom:8px;font-weight:bold">🏆 Nya troféer!</div>';
+    unlocked.forEach(id => {
+      const a = ACHIEVEMENTS.find(x => x.id === id);
+      if (a) {
+        const badge = document.createElement('div');
+        badge.className = 'achievement-badge';
+        badge.innerHTML = a.icon + ' ' + a.name;
+        achDiv.appendChild(badge);
+      }
+    });
+  }
+
+  showScreen('screen-results');
+}
+
+function showVictory() {
+  const lv = getLevel(state.xp);
+  document.getElementById('victory-stats').innerHTML = `
+    <div style="font-size:16px;color:#5a3010">
+      <div>🪙 Total XP: <strong>${state.xp}</strong></div>
+      <div>${lv.icon} Nivå: <strong>${lv.name}</strong></div>
+      <div>🏆 Troféer: <strong>${state.achievements.length}/${ACHIEVEMENTS.length}</strong></div>
+    </div>
+  `;
+  showScreen('screen-victory');
+}
+
+</script>
+</body>
+</html>
